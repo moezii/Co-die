@@ -1,6 +1,6 @@
-# Codie
+# Codee
 
-Codie is a static auditing tool for source repositories. It finds every
+Codee is a static auditing tool for source repositories. It finds every
 entrypoint (HTTP routes, CLI commands, jobs, `main`), builds a call graph with
 tree-sitter, and reports code that nothing reaches, entrypoints that no test
 exercises, and tests that assert nothing. The audit runs offline and needs no
@@ -59,7 +59,7 @@ The audit prints one of three verdicts:
 | `FINDINGS` | Dead code, untested entrypoints or tests that cannot fail. |
 | `INCONCLUSIVE` | Too little of the code could be resolved to judge it. |
 
-Confidence is the share of the call graph that resolved. Code Codie could not
+Confidence is the share of the call graph that resolved. Code Codee could not
 trace is listed under "Not proven either way" and is not counted against the
 repository.
 
@@ -72,7 +72,7 @@ codereader audit . --json > base.json
 codereader audit . --baseline base.json     # fail only if the score dropped or new untested entrypoints appeared
 ```
 
-`.github/workflows/Codie-audit.yml` runs the baseline check against the target
+`.github/workflows/Codee-audit.yml` runs the baseline check against the target
 branch, so an existing backlog does not fail the build. `hooks/pre-commit` is a
 pre-commit hook; copy it to `.git/hooks/`.
 
@@ -141,17 +141,17 @@ limitations are in [BENCHMARKS.md](BENCHMARKS.md). Planned work is in
 ## Model configuration
 
 `audit` never uses a model. `audit --describe`, conceptual `find` and `explain`
-do. Configure one with `Codie_LLM=provider,model,key,base_url` (trailing fields
+do. Configure one with `Codee_LLM=provider,model,key,base_url` (trailing fields
 optional), or pass `--llm` with the same value:
 
 ```sh
-export Codie_LLM="anthropic,claude-haiku-4-5-20251001,sk-ant-..."
-export Codie_LLM="openai,gpt-4o-mini,sk-proj-..."
-export Codie_LLM="deepseek,deepseek-chat,sk-..."
-export Codie_LLM="ollama,qwen2.5-coder"     # local, no key
+export Codee_LLM="anthropic,claude-haiku-4-5-20251001,sk-ant-..."
+export Codee_LLM="openai,gpt-4o-mini,sk-proj-..."
+export Codee_LLM="deepseek,deepseek-chat,sk-..."
+export Codee_LLM="ollama,qwen2.5-coder"     # local, no key
 ```
 
-An existing `OPENAI_API_KEY` or `DEEPSEEK_API_KEY` also works. Codie prints
+An existing `OPENAI_API_KEY` or `DEEPSEEK_API_KEY` also works. Codee prints
 which provider it picked.
 
 What is sent:
@@ -162,7 +162,7 @@ What is sent:
 | `audit --describe`, conceptual `find` | function and route names, never file contents |
 | `explain <n>` | the one snippet you asked about |
 
-Approved models, service policies (`Codie_LLM_POLICY`) and gateway
+Approved models, service policies (`Codee_LLM_POLICY`) and gateway
 settings are described in [USAGE.md](USAGE.md#models).
 
 ## License
